@@ -5,4 +5,5 @@ LIST(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}")
 find_package(zarrs 0.10 REQUIRED COMPONENTS zarrs/bz2)
 
 add_executable(main array_write_read.cpp)
+target_compile_features(main PRIVATE cxx_std_17)
 target_link_libraries(main zarrs::zarrs)

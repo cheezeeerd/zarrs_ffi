@@ -17,8 +17,9 @@ A changelog can be found [here](https://github.com/LDeakin/zarrs_ffi/blob/main/C
 ## Example
 ```C++
 #include "zarrs.h"
+#include <memory>
 
-void main() {
+int main() {
   // Open a filesystem store pointing to a zarr hierarchy
   ZarrsStorage storage = nullptr;
   zarrs_assert(zarrsCreateStorageFilesystem("/path/to/hierarchy.zarr", &storage));
@@ -33,11 +34,14 @@ void main() {
   assert(dimensionality == 2);
 
   // Retrieve the decoded bytes of the chunk at [0, 0]
-  size_t indices[] = {0, 0};
+  uint64_t indices[] = {0, 0};
   size_t chunk_size;
   zarrs_assert(zarrsArrayGetChunkSize(array, 2, indices, &chunk_size));
   std::unique_ptr<uint8_t[]> chunk_bytes(new uint8_t[chunk_size]);
   zarrs_assert(zarrsArrayRetrieveChunk(array, 2, indices, chunk_size, chunk_bytes.get()));
+
+  zarrs_assert(zarrsDestroyArray(array));
+  zarrs_assert(zarrsDestroyStorage(storage));
 }
 ```
 

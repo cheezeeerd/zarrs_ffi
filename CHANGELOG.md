@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/LDeakin/zarrs_ffi/compare/v0.10.2...HEAD)
 
+### Fixed
+- Compile the C++ examples on macOS by requesting C++17 and matching the header's coordinate types.
+
 ## [0.10.2](https://github.com/LDeakin/zarrs_ffi/releases/tag/v0.10.2) - 2026-12-09
 
 ### Fixed

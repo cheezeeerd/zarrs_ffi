@@ -121,8 +121,8 @@ int main() {
   assert(intersecting_chunks_shape[1] == 1);
 
   // Update a subset of the array
-  size_t subset_start[] = {1, 1};
-  size_t subset_shape[] = {2, 2};
+  uint64_t subset_start[] = {1, 1};
+  uint64_t subset_shape[] = {2, 2};
   float subset_elements[] = {-1.0f, -2.0f, -3.0f, -4.0f};
   uint8_t *subset_bytes = reinterpret_cast<uint8_t *>(subset_elements);
   size_t subset_size;
@@ -131,7 +131,7 @@ int main() {
   zarrs_assert(zarrsArrayStoreSubset(array, 2, subset_start, subset_shape, 4 * sizeof(float), subset_bytes));
 
   // Get the chunk size (in bytes) and shape
-  size_t indices[] = {0, 0};
+  uint64_t indices[] = {0, 0};
   size_t chunk_size;
   zarrs_assert(zarrsArrayGetChunkSize(array, 2, indices, &chunk_size));
   assert(chunk_size == (4 * 4 * sizeof(float)));

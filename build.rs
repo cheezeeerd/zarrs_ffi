@@ -19,8 +19,13 @@ fn main() {
     let include_dir = PathBuf::from(&crate_dir);
     let include_dir = include_dir.as_path().to_string_lossy();
 
+    let standard = if cfg!(target_env = "msvc") {
+        "/std:c++17"
+    } else {
+        "-std=c++17"
+    };
     println!(
-        "cargo:rustc-env=INLINE_C_RS_CFLAGS=-I{include_dir} -L{shared_object_dir} -D_DEBUG -D_CRT_SECURE_NO_WARNINGS",
+        "cargo:rustc-env=INLINE_C_RS_CFLAGS={standard} -I{include_dir} -L{shared_object_dir} -D_DEBUG -D_CRT_SECURE_NO_WARNINGS",
     );
 
     println!(

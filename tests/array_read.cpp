@@ -14,14 +14,14 @@ int main() {
   assert(array);
 
   // Update a subset
-  size_t subset_start[] = {1, 1};
-  size_t subset_shape[] = {2, 2};
+  uint64_t subset_start[] = {1, 1};
+  uint64_t subset_shape[] = {2, 2};
   float subset_elements[] = {-1.0f, -2.0f, -3.0f, -4.0f};
   uint8_t *subset_bytes = reinterpret_cast<uint8_t *>(subset_elements);
   zarrs_assert(zarrsArrayStoreSubset(array, 2, subset_start, subset_shape, 4 * sizeof(float), subset_bytes));
 
   // Get the chunk size (in bytes)
-  size_t indices[] = {0, 0};
+  uint64_t indices[] = {0, 0};
   size_t chunk_size;
   zarrs_assert(zarrsArrayGetChunkSize(array, 2, indices, &chunk_size));
   std::cout << chunk_size << std::endl;
